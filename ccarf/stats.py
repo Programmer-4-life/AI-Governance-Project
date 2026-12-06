@@ -19,20 +19,45 @@ def wilson_ci(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
 
 def bootstrap_ci(data: Sequence, stat: Callable, n_boot: int = 1000, seed: int = 0,
                  alpha: float = 0.05) -> tuple[float, float]:
+    """Percentile bootstrap CI. Resamples where the statistic is undefined (NaN) are dropped."""
     rng = random.Random(seed)
     data = list(data)
-    vals = sorted(stat([data[rng.randrange(len(data))] for _ in data]) for _ in range(n_boot))
-    return (vals[int(alpha / 2 * n_boot)], vals[int((1 - alpha / 2) * n_boot) - 1])
+    vals = sorted(v for v in (stat([data[rng.randrange(len(data))] for _ in data])
+                              for _ in range(n_boot)) if v == v)
+    if len(vals) < 20:
+        return (float("nan"), float("nan"))
+    return (vals[int(alpha / 2 * len(vals))], vals[int((1 - alpha / 2) * len(vals)) - 1])
 
 
 def cohens_kappa(a: Sequence, b: Sequence) -> float:
+    """Cohen's kappa. Returns NaN when it is undefined: no data, or chance agreement is 1
+    (both raters used a single identical category for every item - 0/0, not "perfect")."""
     n = len(a)
     if n == 0:
         return float("nan")
     cats = sorted(set(a) | set(b))
     po = sum(x == y for x, y in zip(a, b)) / n
     pe = sum((sum(x == c for x in a) / n) * (sum(y == c for y in b) / n) for c in cats)
-    return 1.0 if pe == 1 else (po - pe) / (1 - pe)
+    return float("nan") if pe >= 1 - 1e-12 else (po - pe) / (1 - pe)
+
+
+def percent_agreement(a: Sequence, b: Sequence) -> float:
+    return sum(x == y for x, y in zip(a, b)) / len(a) if len(a) else float("nan")
+
+
+def gwet_ac1(a: Sequence, b: Sequence) -> float:
+    """Gwet's AC1: agreement coefficient that stays stable when one category dominates (the
+    'kappa paradox': high raw agreement but low kappa). Reported next to kappa, not instead of it."""
+    n = len(a)
+    if n == 0:
+        return float("nan")
+    cats = sorted(set(a) | set(b))
+    po = percent_agreement(a, b)
+    if len(cats) < 2:
+        return 1.0 if po == 1 else float("nan")
+    pi = [(sum(x == c for x in a) + sum(y == c for y in b)) / (2 * n) for c in cats]
+    pe = sum(p * (1 - p) for p in pi) / (len(cats) - 1)
+    return (po - pe) / (1 - pe)
 
 
 def _ranks(x: Sequence[float]) -> list[float]:

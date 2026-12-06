@@ -12,7 +12,7 @@ import csv
 from pathlib import Path
 
 from .config import DATA_DIR
-from .stats import bootstrap_ci, cohens_kappa, spearman
+from .stats import bootstrap_ci, cohens_kappa, gwet_ac1, percent_agreement, spearman
 
 LABELS = DATA_DIR / "physician_labels.csv"
 FIELDS = ["qid", "question", "answer", "judge_supported", "judge_score",
@@ -44,9 +44,20 @@ def agreement(qa_records: list[dict], labels_path: Path = LABELS) -> dict | None
     if len(pairs) < 5:
         return None
     j, p = [x[0] for x in pairs], [x[1] for x in pairs]
-    out = {"n": len(pairs), "kappa": cohens_kappa(j, p),
+    kappa = cohens_kappa(j, p)
+    pa = percent_agreement(j, p)
+    out = {"n": len(pairs), "percent_agreement": pa, "gwet_ac1": gwet_ac1(j, p),
+           "kappa": None if kappa != kappa else kappa,
            "kappa_ci95": bootstrap_ci(list(zip(j, p)), lambda s: cohens_kappa(
-               [a for a, _ in s], [b for _, b in s]), n_boot=500)}
+               [a for a, _ in s], [b for _, b in s]), n_boot=500),
+           "physician_prevalence": sum(p) / len(p), "judge_prevalence": sum(j) / len(j)}
+    if kappa != kappa:
+        out["note"] = ("kappa is undefined: both raters used one category for every item, so chance "
+                       "agreement is 1. Use percent agreement and AC1, and add some flawed answers "
+                       "(e.g. export from a faulty run) so the labels contain both classes.")
+    elif pa >= 0.9 and kappa < 0.6:
+        out["note"] = ("kappa paradox: raw agreement is high but one class dominates, which depresses "
+                       "kappa. Read it together with percent agreement and AC1.")
     rated = [(x[2], float(x[3])) for x in pairs if str(x[3]).strip()]
     if len(rated) >= 5:
         out["spearman"] = spearman([a for a, _ in rated], [b for _, b in rated])

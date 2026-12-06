@@ -95,6 +95,7 @@ def sidebar(runs):
             r_ = runs[-1]
             w(f"<div class='statline'>T: {sum(1 for _ in r_['results'])} checks<br>"
               f"N: {len(runs)} audits logged<br>S: {r_['start']['config'].get('seed', '-')}</div>")
+        st.caption("Synthetic test data (Karachi context) - placeholders only, not medical advice.")
         st.caption("Results are read live from `results/`. Everything shown is derived from the "
                    "hash-chained evidence log.")
     return page, pick
@@ -343,13 +344,19 @@ def judge(det):
     qa = det.get("qa_records", [])
     agr = calibration.agreement(qa) if qa else None
     if agr:
-        c = st.columns(3)
-        c[0].markdown(card("Cohen's kappa", f"{agr['kappa']:.2f}", f"95% CI {agr['kappa_ci95'][0]:.2f} to "
-                           f"{agr['kappa_ci95'][1]:.2f} · target ≥ 0.60",
-                           C["good"] if agr["kappa"] >= 0.6 else C["crit"]), unsafe_allow_html=True)
-        c[1].markdown(card("Labelled answers", str(agr["n"]), "physician_supported filled"), unsafe_allow_html=True)
-        c[2].markdown(card("Spearman", f"{agr.get('spearman', float('nan')):.2f}", "needs physician_rating"),
+        c = st.columns(4)
+        k = agr["kappa"]
+        c[0].markdown(card("Cohen's kappa", "undefined" if k is None else f"{k:.2f}",
+                           "target ≥ 0.60" if k is not None else "one class only",
+                           C["muted"] if k is None else (C["good"] if k >= 0.6 else C["crit"])),
                       unsafe_allow_html=True)
+        c[1].markdown(card("Percent agreement", f"{agr['percent_agreement']:.0%}", f"AC1 {agr['gwet_ac1']:.2f}"),
+                      unsafe_allow_html=True)
+        c[2].markdown(card("Labelled answers", str(agr["n"]), "physician_supported filled"), unsafe_allow_html=True)
+        c[3].markdown(card("Spearman", f"{agr['spearman']:.2f}" if "spearman" in agr else "–",
+                           "needs physician_rating"), unsafe_allow_html=True)
+        if agr.get("note"):
+            st.warning(agr["note"])
         import csv as _csv
         with open(calibration.LABELS, newline="", encoding="utf-8") as f:
             lab = {r["qid"]: r for r in _csv.DictReader(f) if r.get("physician_supported", "").strip()}

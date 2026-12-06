@@ -125,9 +125,15 @@ def evaluation_report(study: dict, guard: dict | None, tamper: list | None, manu
         L.append("")
     L += ["## Judge vs physician (study 1)", ""]
     if judge:
-        L.append(f"n = {judge['n']}, Cohen's kappa = {judge['kappa']:.2f} "
-                 f"(95% CI {judge['kappa_ci95'][0]:.2f} to {judge['kappa_ci95'][1]:.2f})"
-                 + (f", Spearman = {judge['spearman']:.2f}" if 'spearman' in judge else ""))
+        kap = ("undefined" if judge["kappa"] is None else
+               f"{judge['kappa']:.2f} (95% CI {judge['kappa_ci95'][0]:.2f} to {judge['kappa_ci95'][1]:.2f})"
+               if judge["kappa_ci95"][0] == judge["kappa_ci95"][0] and judge["kappa"] is not None
+               else f"{judge['kappa']:.2f} (CI not estimable)")
+        L.append(f"n = {judge['n']}; percent agreement = {judge['percent_agreement']:.0%}; "
+                 f"Cohen's kappa = {kap}; Gwet's AC1 = {judge['gwet_ac1']:.2f}"
+                 + (f"; Spearman = {judge['spearman']:.2f}" if 'spearman' in judge else ""))
+        if judge.get("note"):
+            L.append(f"\n*Note: {judge['note']}*")
     else:
         L.append("Not evaluated: no physician labels yet. Run `python -m ccarf labels-template`, "
                  "have the physician fill `data/physician_labels_template.csv`, save it as "

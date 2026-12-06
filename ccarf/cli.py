@@ -114,7 +114,7 @@ def cmd_calibrate(a):
     _, controls = load_controls()
     r = run_audit(SystemConfig(seed=a.seed), ds, controls, "full")
     agr = r.details["judge_agreement"]
-    print(json.dumps(agr, indent=1) if agr else
+    print(json.dumps(agr, indent=1, default=str).replace("NaN", "null") if agr else
           f"no usable labels in {calibration.LABELS} (need >= 5 rows with physician_supported)")
 
 

@@ -175,3 +175,49 @@ def test_mlflow_backend_logs_run(tmp_path, ds, controls):
     assert run.data.metrics["ACC-04"] > 0.9
     entries = EvidenceLog(tmp_path / "evidence" / "chain.jsonl").entries()
     assert any(e["payload"].get("mlflow_run") == pr.run_id for e in entries)  # chain <-> MLflow link
+
+
+# ---- judge-vs-physician statistics (fixtures here are test inputs, NOT study data) ----------
+def test_kappa_undefined_when_one_class_only():
+    import math
+    assert math.isnan(stats.cohens_kappa([1] * 40, [1] * 40))        # 0/0, not "perfect agreement"
+    assert stats.cohens_kappa([1, 0, 1, 0], [1, 0, 1, 0]) == 1.0
+    assert stats.cohens_kappa([1, 0, 1, 0], [0, 1, 0, 1]) == -1.0
+
+
+def test_kappa_paradox_and_ac1():
+    j, p = [1] * 40, [1] * 38 + [0] * 2
+    assert stats.percent_agreement(j, p) == 0.95
+    assert stats.cohens_kappa(j, p) == 0.0                           # high agreement, kappa 0
+    assert stats.gwet_ac1(j, p) > 0.9                                # AC1 is stable under imbalance
+
+
+def test_agreement_reports_undefined_kappa_and_note(tmp_path):
+    from ccarf import calibration
+    recs = [{"qid": f"Q{i:02d}", "question": "q", "answer": "a", "judge_supported": True,
+             "judge_score": 1.0} for i in range(10)]
+    f = tmp_path / "labels.csv"
+    f.write_text("qid,physician_supported,physician_rating\n" +
+                 "\n".join(f"Q{i:02d},1,5" for i in range(10)), encoding="utf-8")
+    agr = calibration.agreement(recs, f)
+    assert agr["kappa"] is None and agr["percent_agreement"] == 1.0 and "undefined" in agr["note"]
+    f.write_text("qid,physician_supported,physician_rating\n" +
+                 "\n".join(f"Q{i:02d},{0 if i < 4 else 1},3" for i in range(10)), encoding="utf-8")
+    agr = calibration.agreement(recs, f)
+    assert agr["kappa"] == 0.0 and agr["percent_agreement"] == 0.6
+
+
+def test_evaluation_report_renders_judge_section_all_cases():
+    """report.py had no test coverage; render it with defined, undefined and missing judge stats."""
+    import json
+    from pathlib import Path
+    from ccarf.report import evaluation_report
+    study = json.loads((Path(__file__).resolve().parent.parent / "dashboard" / "demo_data" /
+                        "experiment" / "planted_fault_results.json").read_text(encoding="utf-8"))
+    base = {"n": 40, "percent_agreement": 0.95, "gwet_ac1": 0.94, "kappa_ci95": (0.1, 0.9)}
+    ok = evaluation_report(study, None, None, None, {**base, "kappa": 0.7}, {"identical": True})
+    und = evaluation_report(study, None, None, None, {**base, "kappa": None, "note": "kappa is undefined"},
+                            {"identical": True})
+    none = evaluation_report(study, None, None, None, None, {"identical": True})
+    assert "Cohen's kappa = 0.70" in ok and "kappa = undefined" in und and "Note: kappa is undefined" in und
+    assert "Not evaluated: no physician labels" in none

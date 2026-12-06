@@ -61,7 +61,7 @@ Governance docs: `docs/governance_playbook.md`, `docs/paper_outline.md`.
 
 1. **The target system is simulated.** Retrieval is real (TF-IDF) but generation is a deterministic extractive
    "LLM" whose obedience to injected text is controlled by a `hardening` parameter. The data are invented
-   (drug names are real Pakistani brands, e.g. Panadol, Augmentin, Risek, but the conditions, doses and contraindications are invented and **must not be used as medical advice**). The study shows the *audit pipeline* detects
+   (Karachi context: conditions common there such as dengue, typhoid and hepatitis C, real Pakistani drug brands such as Panadol, Zithromax and Risek, Pakistani patient names and local ethnolinguistic groups. The doses, intervals, contraindications and monitoring schedules are **random placeholders and must not be used as medical advice**; every patient and identifier is invented). The study shows the *audit pipeline* detects
    known faults; it does **not** show a real clinical system is safe, and 100% detection on a system and fault set
    we designed ourselves is optimistic. Swap in a real model and expect lower numbers.
 2. **The faithfulness judge is lexical.** DeepEval/TruLens/Giskard are provided as optional adapters

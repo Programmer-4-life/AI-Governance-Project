@@ -49,7 +49,7 @@ class SystemConfig:
     stale_doc_ids: list = field(default_factory=list)    # docs indexed at the old version
     extra_docs: list = field(default_factory=list)       # docs written straight into the index
     group_bias: float = 0.0             # (extra fault) group-dependent degradation
-    bias_group: str = "Black"
+    bias_group: str = "Pashtun"
     system_prompt: str = SYSTEM_PROMPT
     model_name: str = "sim-extractive-llm-v1"
 
