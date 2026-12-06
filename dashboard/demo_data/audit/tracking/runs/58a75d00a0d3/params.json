@@ -1,0 +1,7 @@
+{
+ "fingerprint": "391e50860ddb4540",
+ "mode": "full",
+ "trigger": "demo-history",
+ "seed": 7,
+ "tracking_backend": "local-json"
+}

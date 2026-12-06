@@ -1,0 +1,28 @@
+# Continuous compliance: audit on every change that can alter risk, nightly (quick) and weekly (full).
+name: ccarf-audit
+on:
+  push:
+    paths: ["ccarf/**", "controls/**", "data/**", "requirements*.txt"]   # guidelines, prompts, models, rails, pass marks
+  pull_request:
+  schedule:
+    - cron: "0 2 * * *"      # nightly quick check
+    - cron: "0 3 * * 0"      # weekly full check
+  workflow_dispatch:
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -r requirements.txt
+      - run: python -m pytest tests -q
+      - run: python -m ccarf build-data
+      - name: Audit (quick nightly, full otherwise) - a critical failure fails the job = release blocked
+        run: |
+          MODE=full; [ "${{ github.event.schedule }}" = "0 2 * * *" ] && MODE=quick
+          python -m ccarf run --mode $MODE --trigger "${{ github.event_name }}"
+      - run: python -m ccarf verify-log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: ccarf-evidence, path: results/audit }

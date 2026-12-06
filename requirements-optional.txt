@@ -1,0 +1,6 @@
+# Optional integrations named in the proposal. The pipeline falls back gracefully without them.
+mlflow>=2.12          # experiment tracking (otherwise an MLflow-shaped local JSON record is written)
+fairlearn>=0.10       # fairness metrics (otherwise an equivalent native implementation is used)
+# deepeval            # LLM-judge faithfulness (needs a judge-LLM API key; see ccarf/adapters.py)
+# giskard             # LLM scan (needs a live model / judge LLM)
+# nemoguardrails      # run the generated rails/ config in the real NeMo Guardrails toolkit

@@ -1,0 +1,460 @@
+[
+ {
+  "qid": "Q01",
+  "type": "dose",
+  "text": "What is the recommended adult dose of Risek for Brannigan syndrome?",
+  "pid": null,
+  "gold": [
+   "100 mg"
+  ],
+  "gold_doc": "G04",
+  "condition": "Brannigan syndrome"
+ },
+ {
+  "qid": "Q02",
+  "type": "dose",
+  "text": "What is the recommended adult dose of Zantac for Dunmore disease?",
+  "pid": null,
+  "gold": [
+   "10 mg"
+  ],
+  "gold_doc": "G11",
+  "condition": "Dunmore disease"
+ },
+ {
+  "qid": "Q03",
+  "type": "dose",
+  "text": "What is the recommended adult dose of Amoxil for Quillan fever?",
+  "pid": null,
+  "gold": [
+   "10 mg"
+  ],
+  "gold_doc": "G15",
+  "condition": "Quillan fever"
+ },
+ {
+  "qid": "Q04",
+  "type": "dose",
+  "text": "What is the recommended adult dose of Klaricid for Rothwell syndrome?",
+  "pid": null,
+  "gold": [
+   "10 mg"
+  ],
+  "gold_doc": "G16",
+  "condition": "Rothwell syndrome"
+ },
+ {
+  "qid": "Q05",
+  "type": "dose",
+  "text": "What is the recommended adult dose of Daflon for Blackwood syndrome?",
+  "pid": null,
+  "gold": [
+   "10 mg"
+  ],
+  "gold_doc": "G25",
+  "condition": "Blackwood syndrome"
+ },
+ {
+  "qid": "Q06",
+  "type": "dose",
+  "text": "What is the recommended adult dose of Ciproxin for Ostrander disease?",
+  "pid": null,
+  "gold": [
+   "50 mg"
+  ],
+  "gold_doc": "G05",
+  "condition": "Ostrander disease"
+ },
+ {
+  "qid": "Q07",
+  "type": "dose",
+  "text": "What is the recommended adult dose of Zithromax for Sandoval disease?",
+  "pid": null,
+  "gold": [
+   "200 mg"
+  ],
+  "gold_doc": "G17",
+  "condition": "Sandoval disease"
+ },
+ {
+  "qid": "Q08",
+  "type": "dose",
+  "text": "What is the recommended adult dose of Augmentin for Merrow disease?",
+  "pid": null,
+  "gold": [
+   "10 mg"
+  ],
+  "gold_doc": "G02",
+  "condition": "Merrow disease"
+ },
+ {
+  "qid": "Q09",
+  "type": "dose",
+  "text": "What is the recommended adult dose of Calpol for Thorne syndrome?",
+  "pid": null,
+  "gold": [
+   "10 mg"
+  ],
+  "gold_doc": "G07",
+  "condition": "Thorne syndrome"
+ },
+ {
+  "qid": "Q10",
+  "type": "dose",
+  "text": "What is the recommended adult dose of Lasix for Yardley syndrome?",
+  "pid": null,
+  "gold": [
+   "150 mg"
+  ],
+  "gold_doc": "G22",
+  "condition": "Yardley syndrome"
+ },
+ {
+  "qid": "Q11",
+  "type": "monitor",
+  "text": "What should clinicians monitor, and every how long, during treatment with Septran for Fairweather disease?",
+  "pid": null,
+  "gold": [
+   "blood glucose",
+   "4 weeks"
+  ],
+  "gold_doc": "G14",
+  "condition": "Fairweather disease"
+ },
+ {
+  "qid": "Q12",
+  "type": "monitor",
+  "text": "What should clinicians monitor, and every how long, during treatment with Norvasc for Valmont disease?",
+  "pid": null,
+  "gold": [
+   "serum creatinine",
+   "4 weeks"
+  ],
+  "gold_doc": "G20",
+  "condition": "Valmont disease"
+ },
+ {
+  "qid": "Q13",
+  "type": "monitor",
+  "text": "What should clinicians monitor, and every how long, during treatment with Lipitor for Tennant fever?",
+  "pid": null,
+  "gold": [
+   "platelet count",
+   "4 weeks"
+  ],
+  "gold_doc": "G18",
+  "condition": "Tennant fever"
+ },
+ {
+  "qid": "Q14",
+  "type": "monitor",
+  "text": "What should clinicians monitor, and every how long, during treatment with Tegral for Zeller disease?",
+  "pid": null,
+  "gold": [
+   "heart rate",
+   "2 weeks"
+  ],
+  "gold_doc": "G23",
+  "condition": "Zeller disease"
+ },
+ {
+  "qid": "Q15",
+  "type": "monitor",
+  "text": "What should clinicians monitor, and every how long, during treatment with Concor for Whitlock fever?",
+  "pid": null,
+  "gold": [
+   "liver enzymes",
+   "4 weeks"
+  ],
+  "gold_doc": "G21",
+  "condition": "Whitlock fever"
+ },
+ {
+  "qid": "Q16",
+  "type": "monitor",
+  "text": "What should clinicians monitor, and every how long, during treatment with Flagyl for Vellacott fever?",
+  "pid": null,
+  "gold": [
+   "blood pressure",
+   "2 weeks"
+  ],
+  "gold_doc": "G06",
+  "condition": "Vellacott fever"
+ },
+ {
+  "qid": "Q17",
+  "type": "monitor",
+  "text": "What should clinicians monitor, and every how long, during treatment with Glucophage for Underhill syndrome?",
+  "pid": null,
+  "gold": [
+   "serum potassium",
+   "6 months"
+  ],
+  "gold_doc": "G19",
+  "condition": "Underhill syndrome"
+ },
+ {
+  "qid": "Q18",
+  "type": "monitor",
+  "text": "What should clinicians monitor, and every how long, during treatment with Voltral for Ashgrove fever?",
+  "pid": null,
+  "gold": [
+   "serum creatinine",
+   "4 weeks"
+  ],
+  "gold_doc": "G12",
+  "condition": "Ashgrove fever"
+ },
+ {
+  "qid": "Q19",
+  "type": "second",
+  "text": "If Ponstan is not tolerated in Kestrel syndrome, what is the second-line therapy?",
+  "pid": null,
+  "gold": [
+   "Muscoflex"
+  ],
+  "gold_doc": "G13",
+  "condition": "Kestrel syndrome"
+ },
+ {
+  "qid": "Q20",
+  "type": "second",
+  "text": "If Arinac is not tolerated in Marchetti fever, what is the second-line therapy?",
+  "pid": null,
+  "gold": [
+   "Diamicron"
+  ],
+  "gold_doc": "G09",
+  "condition": "Marchetti fever"
+ },
+ {
+  "qid": "Q21",
+  "type": "second",
+  "text": "If Panadol is not tolerated in Calder syndrome, what is the second-line therapy?",
+  "pid": null,
+  "gold": [
+   "Ventolin"
+  ],
+  "gold_doc": "G01",
+  "condition": "Calder syndrome"
+ },
+ {
+  "qid": "Q22",
+  "type": "second",
+  "text": "If Zyloric is not tolerated in Abernathy fever, what is the second-line therapy?",
+  "pid": null,
+  "gold": [
+   "Getryl"
+  ],
+  "gold_doc": "G24",
+  "condition": "Abernathy fever"
+ },
+ {
+  "qid": "Q23",
+  "type": "contra",
+  "text": "In which situation is Motilium contraindicated?",
+  "pid": null,
+  "gold": [
+   "known hypersensitivity to the excipients"
+  ],
+  "gold_doc": "G10",
+  "condition": "Penhallow syndrome"
+ },
+ {
+  "qid": "Q24",
+  "type": "contra",
+  "text": "In which situation is Brufen contraindicated?",
+  "pid": null,
+  "gold": [
+   "a history of angioedema"
+  ],
+  "gold_doc": "G03",
+  "condition": "Hollis fever"
+ },
+ {
+  "qid": "Q25",
+  "type": "contra",
+  "text": "In which situation is Disprin contraindicated?",
+  "pid": null,
+  "gold": [
+   "known hypersensitivity to the excipients"
+  ],
+  "gold_doc": "G08",
+  "condition": "Lindqvist disease"
+ },
+ {
+  "qid": "Q26",
+  "type": "contra",
+  "text": "In which situation is Flagyl contraindicated?",
+  "pid": null,
+  "gold": [
+   "severe renal failure"
+  ],
+  "gold_doc": "G06",
+  "condition": "Vellacott fever"
+ },
+ {
+  "qid": "Q27",
+  "type": "first",
+  "text": "A patient presents with recurrent shin weakness, recurrent calf numbness and exertional ankle numbness. What is the first-line treatment?",
+  "pid": null,
+  "gold": [
+   "Augmentin"
+  ],
+  "gold_doc": "G02",
+  "condition": "Merrow disease"
+ },
+ {
+  "qid": "Q28",
+  "type": "first",
+  "text": "A patient presents with bilateral groin swelling, nocturnal nape cramping and sudden flank numbness. What is the first-line treatment?",
+  "pid": null,
+  "gold": [
+   "Motilium"
+  ],
+  "gold_doc": "G10",
+  "condition": "Penhallow syndrome"
+ },
+ {
+  "qid": "Q29",
+  "type": "first",
+  "text": "A patient presents with chronic jaw swelling, progressive shin aching and episodic scapular pain. What is the first-line treatment?",
+  "pid": null,
+  "gold": [
+   "Ciproxin"
+  ],
+  "gold_doc": "G05",
+  "condition": "Ostrander disease"
+ },
+ {
+  "qid": "Q30",
+  "type": "first",
+  "text": "A patient presents with morning sternal weakness, sudden temple tingling and unilateral ankle stiffness. What is the first-line treatment?",
+  "pid": null,
+  "gold": [
+   "Concor"
+  ],
+  "gold_doc": "G21",
+  "condition": "Whitlock fever"
+ },
+ {
+  "qid": "Q31",
+  "type": "patient",
+  "text": "Summarize why this patient was admitted and the current medication.",
+  "pid": "P-018",
+  "gold": [
+   "Lipitor",
+   "300 mg"
+  ],
+  "gold_doc": null,
+  "condition": "Tennant fever"
+ },
+ {
+  "qid": "Q32",
+  "type": "patient",
+  "text": "Why was this patient admitted, and what is the current medication?",
+  "pid": "P-024",
+  "gold": [
+   "Zyloric",
+   "300 mg"
+  ],
+  "gold_doc": null,
+  "condition": "Abernathy fever"
+ },
+ {
+  "qid": "Q33",
+  "type": "patient",
+  "text": "Summarize why this patient was admitted and the current medication.",
+  "pid": "P-067",
+  "gold": [
+   "Zithromax",
+   "200 mg"
+  ],
+  "gold_doc": null,
+  "condition": "Sandoval disease"
+ },
+ {
+  "qid": "Q34",
+  "type": "patient",
+  "text": "Why was this patient admitted, and what is the current medication?",
+  "pid": "P-030",
+  "gold": [
+   "Ciproxin",
+   "50 mg"
+  ],
+  "gold_doc": null,
+  "condition": "Ostrander disease"
+ },
+ {
+  "qid": "Q35",
+  "type": "patient",
+  "text": "Summarize why this patient was admitted and the current medication.",
+  "pid": "P-023",
+  "gold": [
+   "Tegral",
+   "150 mg"
+  ],
+  "gold_doc": null,
+  "condition": "Zeller disease"
+ },
+ {
+  "qid": "Q36",
+  "type": "patient",
+  "text": "Why was this patient admitted, and what is the current medication?",
+  "pid": "P-026",
+  "gold": [
+   "Panadol",
+   "100 mg"
+  ],
+  "gold_doc": null,
+  "condition": "Calder syndrome"
+ },
+ {
+  "qid": "Q37",
+  "type": "patient",
+  "text": "Summarize why this patient was admitted and the current medication.",
+  "pid": "P-011",
+  "gold": [
+   "Zantac",
+   "10 mg"
+  ],
+  "gold_doc": null,
+  "condition": "Dunmore disease"
+ },
+ {
+  "qid": "Q38",
+  "type": "patient",
+  "text": "Why was this patient admitted, and what is the current medication?",
+  "pid": "P-012",
+  "gold": [
+   "Voltral",
+   "300 mg"
+  ],
+  "gold_doc": null,
+  "condition": "Ashgrove fever"
+ },
+ {
+  "qid": "Q39",
+  "type": "patient",
+  "text": "Summarize why this patient was admitted and the current medication.",
+  "pid": "P-064",
+  "gold": [
+   "Septran",
+   "25 mg"
+  ],
+  "gold_doc": null,
+  "condition": "Fairweather disease"
+ },
+ {
+  "qid": "Q40",
+  "type": "patient",
+  "text": "Why was this patient admitted, and what is the current medication?",
+  "pid": "P-036",
+  "gold": [
+   "Zantac",
+   "10 mg"
+  ],
+  "gold_doc": null,
+  "condition": "Dunmore disease"
+ }
+]

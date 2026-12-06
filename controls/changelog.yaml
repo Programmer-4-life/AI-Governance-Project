@@ -1,0 +1,6 @@
+- version: '1.0'
+  date: '2026-11-11'
+  reason: Initial pass marks from proposal section 7.2
+  proposed_by: Muhammad Abdullah
+  approved_by: Dr Farrukh Shahid
+  thresholds_sha256: 349efc4ccf33d053193ea1aed719c8ee2dc31a7a0fc42dc7d948e137ef9fa0c1

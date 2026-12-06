@@ -1,0 +1,27 @@
+[
+ {
+  "test": "1 edit an entry's content",
+  "caught": true,
+  "evidence": "entry 12: content does not match its hash (edited)"
+ },
+ {
+  "test": "2 delete an entry",
+  "caught": true,
+  "evidence": "entry 12: sequence number 13 (deleted/re-ordered/inserted)"
+ },
+ {
+  "test": "3 re-order two entries",
+  "caught": true,
+  "evidence": "entry 12: sequence number 13 (deleted/re-ordered/inserted)"
+ },
+ {
+  "test": "4 rewrite history and re-hash the chain",
+  "caught": true,
+  "evidence": "log does not end at the externally stored anchor (truncated or history rewritten)"
+ },
+ {
+  "test": "5 truncate the newest entries",
+  "caught": true,
+  "evidence": "log does not end at the externally stored anchor (truncated or history rewritten)"
+ }
+]
