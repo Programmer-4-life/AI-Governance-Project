@@ -5,3 +5,4 @@ mlruns/
 *.pyc
 data/physician_labels.csv
 data/manual_review.csv
+.coverage
